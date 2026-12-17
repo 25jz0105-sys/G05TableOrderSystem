@@ -16,7 +16,6 @@ public class TableStatusDao {
                 """
                                                 SELECT T.ID,
                                                        T.TABLE_STATUS,
-                                                       T.TABLE_NUMBER,
                                                        O.CUSTOM_NUMBER
                                                 FROM TABLES T LEFT JOIN ORDERS O
                                                 ON T.ID = O.TABLE_ID
@@ -34,7 +33,6 @@ public class TableStatusDao {
                 // 検索結果からProductオブジェクトを生成する
                 TableStatus tableStatus = new TableStatus(
                         rs.getInt("ID"),
-                        rs.getInt("TABLE_NUMBER"),
                         rs.getString("TABLE_STATUS"),
                         rs.getInt("CUSTOM_NUMBER"));
                 // 商品オブジェクトをリストに追加する

@@ -1,13 +1,16 @@
 package controller;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import dao.OrderDAO;
 import dao.TableStatusDao;
+import model.Order;
 import model.TableStatus;
 
 /**
@@ -35,7 +38,7 @@ public class TableStatusServlet extends HttpServlet {
             TableStatusDao    dao       = new TableStatusDao();
             List<TableStatus> tableList = dao.findAll();
             for (TableStatus tableStatus : tableList) {
-                System.out.println(tableStatus.getId() + ":" + tableStatus.getTableNo()
+                System.out.println(tableStatus.getTableId()
                         + ":" + tableStatus.getGuestCount() + ":" + tableStatus.getTableStatus());
             }
             request.setAttribute("tableList", tableList);
@@ -54,8 +57,21 @@ public class TableStatusServlet extends HttpServlet {
      */
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // TODO Auto-generated method stub
-        doGet(request, response);
+        int guestNumber = Integer.parseInt(
+                request.getParameter("guestCount"));
+
+        int      tableId = Integer.parseInt(
+                request.getParameter("tableId"));
+        Order    order   = new Order(guestNumber, tableId);
+        OrderDAO dao     = new OrderDAO();
+        try {
+            dao.createOrder(order);
+        } catch (SQLException e) {
+            throw new ServletException(e);
+        }
+        response.sendRedirect(
+                request.getContextPath() + "/TableStatusServlet");
+
     }
 
 }
