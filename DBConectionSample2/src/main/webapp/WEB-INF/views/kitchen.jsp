@@ -1,17 +1,18 @@
-
-<%@ page language="java" contentType="text/html; charset=UTF-8"
+<%@ page language="java"
+    contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!--<link rel="stylesheet"href="${pageContext.request.contextPath}/css/kitchen.css">-->
 
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>厨房管理</title>
-</head>
+    <meta charset="UTF-8">
+    <title>厨房管理</title>
 
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/kitchen.css">
+</head>
 <body>
 
     <div class="header">
@@ -32,17 +33,17 @@
 
     </div>
 
-    <div align="right">
+    <div class="sort-area">
 
-        <a href="${pageContext.request.contextPath}/KitchenServlet?sort=product">
-            商品数順
-        </a>
+    <a href="${pageContext.request.contextPath}/KitchenServlet?sort=product">
+        商品数順
+    </a>
 
-        <a href="${pageContext.request.contextPath}/KitchenServlet?sort=time">
-            時間順
-        </a>
+    <a href="${pageContext.request.contextPath}/KitchenServlet?sort=time">
+        時間順
+    </a>
 
-    </div>
+</div>
 
     <br>
 

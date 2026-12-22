@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
 import db.DBManager;
 import model.KitchenOrderDetail;
 
@@ -50,7 +51,6 @@ public class OrderDetailsDAO {
                                     rs.getInt("QUANTITY"),
                                     rs.getInt("TABLE_ID"),
                                     rs.getString("DETAIL_STATUS"));
-
                     orderList.add(detail);
                 }
             }
@@ -70,10 +70,8 @@ public class OrderDetailsDAO {
                         "END " +
                         "WHERE ID = ? " +
                         "AND DETAIL_STATUS IN (?, ?)";
-
         try (Connection conn = DBManager.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
-
             pstmt.setString(1, "調理待ち");
             pstmt.setString(2, "調理中");
 
@@ -84,7 +82,6 @@ public class OrderDetailsDAO {
 
             pstmt.setString(6, "調理待ち");
             pstmt.setString(7, "調理中");
-
             return pstmt.executeUpdate() == 1;
         }
     }
@@ -93,7 +90,6 @@ public class OrderDetailsDAO {
             throws SQLException {
 
         List<KitchenOrderDetail> orderList = new ArrayList<>();
-
         String sql =
                 "SELECT " +
                         "OD.ID, " +

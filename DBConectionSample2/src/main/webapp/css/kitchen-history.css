@@ -1,0 +1,133 @@
+@charset "UTF-8";
+@charset "UTF-8";
+
+/* 全体 */
+body {
+    margin: 0;
+    padding: 25px 35px;
+    background-color: #111827;
+    color: #f9fafb;
+    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+}
+
+/* ヘッダー */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #374151;
+}
+
+.page-header h2 {
+    margin: 0;
+    font-size: 26px;
+    color: #f9fafb;
+}
+
+/* 戻るボタン */
+.back-button {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #374151;
+    color: #f9fafb;
+    text-decoration: none;
+    border: 1px solid #4b5563;
+    border-radius: 7px;
+    transition: background-color 0.2s;
+}
+
+.back-button:hover {
+    background-color: #4b5563;
+}
+
+/* 注文履歴一覧 */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 注文カード */
+.history-card {
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    border-left: 5px solid #14b8a6;
+    border-radius: 9px;
+    padding: 18px 22px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 商品名・数量 */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 21px;
+    color: #f9fafb;
+}
+
+.quantity {
+    padding: 6px 12px;
+    background-color: #374151;
+    color: #5eead4;
+    border-radius: 6px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* 注文情報 */
+.card-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    padding-top: 12px;
+    border-top: 1px solid #374151;
+    color: #d1d5db;
+    font-size: 14px;
+}
+
+.status {
+    color: #5eead4;
+    font-weight: bold;
+}
+
+/* 履歴が空の場合 */
+.empty-message {
+    padding: 35px;
+    text-align: center;
+    color: #9ca3af;
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 9px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .card-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

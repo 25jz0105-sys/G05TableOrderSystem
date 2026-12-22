@@ -3,11 +3,13 @@ package controller;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import dao.OrderDetailsDAO;
 import model.KitchenOrderDetail;
 
@@ -36,7 +38,6 @@ public class KitchenHistoryServlet extends HttpServlet {
         try {
             List<KitchenOrderDetail> orderList = dao.findKitchenHistory();
             request.setAttribute("orderList", orderList);
-
             request.getRequestDispatcher(
                     "/WEB-INF/views/kitchenHistory.jsp").forward(request, response);
         } catch (SQLException e) {
